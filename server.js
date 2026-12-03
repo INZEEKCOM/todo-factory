@@ -30,6 +30,14 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  const match = req.url.match(/^\/api\/todos\/(\d+)$/);
+  if (req.method === 'DELETE' && match) {
+    const id = Number(match[1]);
+    const index = todos.findIndex((t) => t.id === id);
+    if (index === -1) return send(res, 404, { error: 'todo not found' });
+    const [removed] = todos.splice(index, 1);
+    return send(res, 200, removed);
+  }
   send(res, 404, { error: 'not found' });
 });
 

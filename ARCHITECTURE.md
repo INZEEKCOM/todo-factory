@@ -47,6 +47,7 @@ Releases run as a Docker container on the developer's laptop.
 | GET    | /           |                     | 200, the HTML page                        |
 | GET    | /api/todos  |                     | 200, JSON array of { id, text }           |
 | POST   | /api/todos  | { "text": "..." }   | 201, { id, text }; 400 if text is empty   |
+| DELETE | /api/todos/:id |                  | 200, the deleted { id, text }; 404 if no to-do has that id |
 | any    | other path  |                     | 404, { "error": "not found" }             |
 
 Every new or changed endpoint must be added to this table in the same pull request.
