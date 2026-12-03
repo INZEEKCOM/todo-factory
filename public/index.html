@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>To-do</title></head>
+<body>
+  <h1>My to-do list</h1>
+  <form id="add">
+    <input id="text" placeholder="What needs doing?" required>
+    <button>Add</button>
+  </form>
+  <ul id="list"></ul>
+  <script>
+    async function load() {
+      const todos = await (await fetch('/api/todos')).json();
+      document.getElementById('list').innerHTML =
+        todos.map(t => `<li>${t.text.replace(/</g, '&lt;')}</li>`).join('');
+    }
+    document.getElementById('add').onsubmit = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('text');
+      await fetch('/api/todos', { method: 'POST', body: JSON.stringify({ text: input.value }) });
+      input.value = '';
+      load();
+    };
+    load();
+  </script>
+</body>
+</html>
